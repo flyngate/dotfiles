@@ -2,7 +2,7 @@ typeset -U PATH path
 
 ### environment variables
 export EDITOR="vim"
-export PATH="$HOME/.local/bin/:$HOME/.scripts:$HOME/code/scripts:/usr/sbin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.scripts:$HOME/code/scripts:/usr/sbin:$PATH"
 export LANG=en_US.UTF-8
 # export TERM="screen-256color"
 export TERM="xterm-256color"
@@ -12,12 +12,14 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 function zshrc() {
   ### enable vi mode
   bindkey -v
+  export KEYTIMEOUT=1  # 10ms; default 400ms delays ESC-sequences (arrows/Home) in vi insert mode
 
   ### history
   HISTFILE=~/.zsh_history
   HISTSIZE=50000
   SAVEHIST=50000
-  setopt HIST_IGNORE_ALL_DUPS HIST_FIND_NO_DUPS SHARE_HISTORY INC_APPEND_HISTORY
+  setopt HIST_IGNORE_ALL_DUPS HIST_FIND_NO_DUPS INC_APPEND_HISTORY
+  unsetopt SHARE_HISTORY
 
   ### discover platform
   PLATFORM="unknown"

@@ -9,3 +9,5 @@ cursor-style = block
 mouse-hide-while-typing = true
 copy-on-select = true
 macos-option-as-alt = true
+keybind = cmd+left=text:\x1b[H
+keybind = cmd+right=text:\x1b[F

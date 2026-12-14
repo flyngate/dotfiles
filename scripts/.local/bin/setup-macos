@@ -15,7 +15,7 @@ function install_cli() {
   echo "Installing CLI tools..."
   brew install tmux fzf nvim the_silver_searcher ripgrep \
     zoxide htop fd pass zk tealdeer ffmpeg nvm node yarn 7-zip rclone delta \
-    copyparty
+    copyparty hunk agent-manager
 
   /opt/homebrew/opt/fzf/install
 
@@ -34,6 +34,8 @@ function install_agents() {
     echo "Installing opencode..."
     brew install anomalyco/tap/opencode
   fi
+
+  # TODO: link ~/.hunk/skills/hunk-review/ skill to ~/.claude/skills/
 }
 
 function install_gui() {

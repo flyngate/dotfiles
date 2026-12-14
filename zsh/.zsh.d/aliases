@@ -12,7 +12,10 @@ alias ..="cd .."
 alias ...="cd ../.."
 alias ....="cd ../../.."
 alias .....="cd ../../../.."
-alias python="python3"
+alias python="python3.14"
+alias python3="python3.14"
+alias pip="pip3.14"
+alias pip3="pip3.14"
 alias c="docker-compose"
 alias tcd="tmux attach-session -c"
 alias macos-run-any-app="sudo spctl --master-disable"
@@ -73,6 +76,35 @@ alias gd="git diff"
 alias gds="git diff --staged"
 alias ga="git add --all "
 alias gc="git commit -m "
-alias rebase-onto-master="git fetch && git rebase origin/master"
 alias commits-by-author="git shortlog --summary --numbered --all --no-merges"
 alias root='cd $(echo $(git rev-parse --show-cdup 2>/dev/null) | sed 's/^$/./')'
+
+function rebase-onto-master {
+  local remote_refs branch
+
+  remote_refs=$(git ls-remote --symref origin HEAD refs/heads/main refs/heads/master) || return
+
+  branch=$(awk '
+    $1 == "ref:" && $3 == "HEAD" {
+      if ($2 == "refs/heads/main") default_branch = "main"
+      if ($2 == "refs/heads/master") default_branch = "master"
+    }
+    $2 == "refs/heads/main" { has_main = 1 }
+    $2 == "refs/heads/master" { has_master = 1 }
+    END {
+      if (default_branch) print default_branch
+      else if (has_main) print "main"
+      else if (has_master) print "master"
+    }
+  ' <<< "$remote_refs") || return
+
+  if [[ -z "$branch" ]]; then
+    print -u2 'rebase-onto-master: origin has neither main nor master'
+
+    return 1
+  fi
+
+  local target="refs/remotes/origin/$branch"
+
+  git fetch origin "+refs/heads/$branch:$target" && git rebase "$target" "$@"
+}
