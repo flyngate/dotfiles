@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+  "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
   "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"],
   "mcp": {
     "codegraph": {
